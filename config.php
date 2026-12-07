@@ -1,6 +1,6 @@
 <?php
 $pdo = new PDO(
-    "mysql:host=localhost;dbname=todo_app;charset=utf8mb4",
+    "mysql:host=localhost;dbname=e06;charset=utf8mb4",
     "root",
     "",
     [

@@ -1,7 +1,7 @@
-const VERSION = "v5";
-const SHELL_CACHE = "todo-shell-" + VERSION;
-const DATA_CACHE = "todo-data-" + VERSION;
-const IMAGE_CACHE = "todo-images-" + VERSION;
+const VERSION = "v6";
+const SHELL_CACHE = "todo-e06-shell-" + VERSION;
+const DATA_CACHE = "todo-e06-data-" + VERSION;
+const IMAGE_CACHE = "todo-e06-images-" + VERSION;
 const CURRENT_CACHES = [SHELL_CACHE, DATA_CACHE, IMAGE_CACHE];
 
 const NETWORK_TIMEOUT_MS = 4000;
