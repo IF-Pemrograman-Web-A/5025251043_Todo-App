@@ -87,50 +87,26 @@ Authorization: Bearer todo-5025251043-9f3c1a7e5b2d4c68
 
 Untuk membandingkan API key yang dikirim dengan key yang tersimpan, sistem menggunakan fungsi `hash_equals`. Penggunaan fungsi ini membantu mencegah timing attack saat proses perbandingan berlangsung.
 
-## Contoh Penggunaan
+## Bukti Pengujian (DevTools Network)
 
-Sebelum menjalankan perintah berikut, sesuaikan `localhost/Todo-App` dengan alamat dan lokasi project pada server lokal yang digunakan.
+Berikut hasil pengujian komunikasi RESTful API pada browser melalui tab **Network**:
 
-Mengambil daftar todo dengan scope personal:
+### 1. Memuat Daftar Todo (`GET` — `200 OK`)
+Request `GET /api.php/todos?scope=personal` berhasil mengambil daftar todo dari server dengan status `200`.
 
-```bash
-curl -H "X-API-Key: todo-5025251043-9f3c1a7e5b2d4c68" "http://localhost/Todo-App/api.php/todos?scope=personal"
-```
+![GET Todos 200 OK](assets/add-todo-200.png)
 
-Menambahkan todo baru:
+### 2. Menambahkan Todo Baru (`POST` — `201 Created`)
+Request `POST /api.php/todos` berhasil membuat data todo baru dengan status `201`.
 
-```bash
-curl -i -X POST -H "X-API-Key: todo-5025251043-9f3c1a7e5b2d4c68" -H "Content-Type: application/json" -d '{"title":"Belajar REST","description":"Kerjakan E06","dueDate":"2026-12-01","scope":"personal"}' http://localhost/Todo-App/api.php/todos
-```
+![POST Todo 201 Created](assets/201.png)
 
-Memperbarui status todo menjadi selesai:
+### 3. Mengubah Todo (`PUT` — `200 OK`)
+Request `PUT /api.php/todos/1` berhasil memperbarui data todo dengan status `200 OK`.
 
-```bash
-curl -X PATCH -H "X-API-Key: todo-5025251043-9f3c1a7e5b2d4c68" -H "Content-Type: application/json" -d '{"completed":1}' http://localhost/Todo-App/api.php/todos/1
-```
+![PUT Todo 200 OK](assets/edit-todo-200.png)
 
-Menghapus todo berdasarkan ID:
+### 4. Menghapus Todo (`DELETE` — `204 No Content`)
+Request `DELETE /api.php/todos/10` berhasil menghapus data todo tanpa response body dengan status `204 No Content`.
 
-```bash
-curl -i -X DELETE -H "X-API-Key: todo-5025251043-9f3c1a7e5b2d4c68" http://localhost/Todo-App/api.php/todos/1
-```
-
-Selain request yang berhasil, beberapa perintah berikut dapat digunakan untuk menguji penanganan error pada API.
-
-Mengirim request tanpa menyertakan API key:
-
-```bash
-curl -i http://localhost/Todo-App/api.php/todos
-```
-
-Mengakses todo dengan ID yang tidak ditemukan:
-
-```bash
-curl -i -H "X-API-Key: todo-5025251043-9f3c1a7e5b2d4c68" http://localhost/Todo-App/api.php/todos/9999
-```
-
-Mengirim data todo dengan title dan description kosong:
-
-```bash
-curl -i -X POST -H "X-API-Key: todo-5025251043-9f3c1a7e5b2d4c68" -H "Content-Type: application/json" -d '{"title":"","description":""}' http://localhost/Todo-App/api.php/todos
-```
+![DELETE Todo 204 No Content](assets/delete-204.png)
