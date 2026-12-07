@@ -1,2 +1,8 @@
 <?php
-define("API_KEY", getenv("TODO_API_KEY") ?: "todo-5025251043-9f3c1a7e5b2d4c68");
+require_once __DIR__ . "/env.php";
+
+$apiKey = env("TODO_API_KEY");
+if ($apiKey === null) {
+    throw new RuntimeException("TODO_API_KEY belum diatur di .env.");
+}
+define("API_KEY", $apiKey);

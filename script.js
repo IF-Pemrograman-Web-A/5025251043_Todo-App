@@ -119,11 +119,13 @@ function showTodoDetail(todo, moveFocus){
         <h2>Todo Detail</h2>
 
         <span class="due-date">Due: ${escapeHTML(dueDate)}</span>
-        <h3 id="detail-title" tabindex="-1">${escapeHTML(todo.title)}</h3>
-        <p>${escapeHTML(todo.description)}</p>
-        ${notifyTime}
-        ${image}
-        <p class="status">Status: ${status}</p>
+        <div class="detail-body">
+            <h3 id="detail-title" tabindex="-1">${escapeHTML(todo.title)}</h3>
+            <p>${escapeHTML(todo.description)}</p>
+            ${notifyTime}
+            ${image}
+            <p class="status">Status: ${status}</p>
+        </div>
 
         <div class="detail-buttons">
             <button
@@ -167,6 +169,8 @@ function showTodoDetail(todo, moveFocus){
 function editTodo(todo) {
     todoDetail.innerHTML = `
         <h2>Edit Todo</h2>
+
+        <div class="detail-body">
         <label for="edit-title">Title</label>
         <input
             type="text"
@@ -202,6 +206,7 @@ function editTodo(todo) {
         >
 
         <p id="edit-error" class="error-message" role="alert"></p>
+        </div>
 
         <div class="detail-buttons">
             <button
