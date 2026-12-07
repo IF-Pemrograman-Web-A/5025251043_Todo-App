@@ -1,4 +1,4 @@
-const VERSION = "v6";
+const VERSION = "v7";
 const SHELL_CACHE = "todo-e06-shell-" + VERSION;
 const DATA_CACHE = "todo-e06-data-" + VERSION;
 const IMAGE_CACHE = "todo-e06-images-" + VERSION;

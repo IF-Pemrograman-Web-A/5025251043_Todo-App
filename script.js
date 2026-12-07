@@ -555,6 +555,10 @@ themeToggle.addEventListener(
     }
 );
 
+const API_URL = "api.php/todos";
+
+const apiKey = document.querySelector("meta[name='api-key']").content;
+
 async function init(){
     try{
         todos = await getTodos();
@@ -568,10 +572,6 @@ async function init(){
 }
 
 init();
-
-const API_URL = "api.php/todos";
-
-const apiKey = document.querySelector("meta[name='api-key']").content;
 
 function apiHeaders(extra){
     return Object.assign({ "X-API-Key": apiKey }, extra || {});
